@@ -14,6 +14,9 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -31,6 +34,10 @@ EOT
     vpc_config = list(object({
       security_group_ids = optional(set(string))
       subnet_ids         = set(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {

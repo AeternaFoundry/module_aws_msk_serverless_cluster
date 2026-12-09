@@ -21,5 +21,13 @@ resource "aws_msk_serverless_cluster" "msk_serverless_clusters" {
       subnet_ids         = vpc_config.value.subnet_ids
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
